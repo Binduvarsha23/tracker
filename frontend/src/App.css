@@ -1,0 +1,243 @@
+/* Color Palette: 
+   - Primary Accent: #00ADB5 (Teal/Aqua - for a modern, tech feel)
+   - Secondary Accent: #FFD700 (Gold - for completion indicators)
+   - Background: #222831 (Dark Slate Gray)
+   - Surface/Card: #393E46 (Medium Gray)
+   - Text: #EEEEEE (Light Gray/White)
+*/
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #222831;
+  color: #EEEEEE;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  color: #00ADB5;
+  margin-bottom: 40px;
+  font-size: 3em;
+  font-weight: 200;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: #00ADB5;
+  border-bottom: 1px solid #393E46;
+  padding-bottom: 15px;
+  margin-top: 0;
+  font-weight: 500;
+  font-size: 1.8em;
+  letter-spacing: 0.5px;
+}
+
+.app-container {
+  max-width: 1400px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+/* --- Layout: Grid for main sections (refined) --- */
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+@media (min-width: 1024px) {
+  .main-content-grid {
+    /* 3-column layout: Calendar | Habit List | Summary */
+    grid-template-columns: 1.5fr 2fr 1fr; 
+  }
+}
+
+/* --- Card Styles (The core of the elegance) --- */
+.card {
+  background-color: #393E46;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+  border: 1px solid rgba(0, 173, 181, 0.1); /* Subtle teal border */
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* --- Add Habit Form Styling --- */
+form {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+form h2 {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+form input[type="text"],
+form select {
+  padding: 15px;
+  border: 1px solid #555;
+  background-color: #222831;
+  color: #EEEEEE;
+  border-radius: 10px;
+  flex-grow: 1;
+  min-width: 180px;
+  font-size: 1.1em;
+  transition: border-color 0.3s;
+}
+
+form input[type="text"]:focus,
+form select:focus {
+  border-color: #00ADB5;
+  outline: none;
+}
+
+form button {
+  background: linear-gradient(45deg, #00ADB5, #00798C);
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+form button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* --- Habit List Styling --- */
+.habit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px dashed #444; /* Dashed line for a softer divider */
+  font-size: 1.2em;
+}
+
+.habit-item span {
+  font-weight: 400;
+  flex-grow: 1;
+  color: #EEEEEE;
+}
+
+/* Custom Checkbox (Sleek Toggle Style) */
+.checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #555;
+  border-radius: 50%; /* Circular for a better look */
+  margin-left: 15px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.checkbox:checked {
+  background-color: #00ADB5;
+  border-color: #00ADB5;
+  box-shadow: 0 0 10px rgba(0, 173, 181, 0.5);
+}
+
+.checkbox:checked::after {
+  content: '✔';
+  color: #393E46; /* Dark checkmark against the teal background */
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+}
+
+/* --- Progress Summary Styling --- */
+.summary-progress {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #FFD700; /* Gold for a premium feel */
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+  margin: 20px 0;
+  display: block;
+}
+
+.summary-detail {
+    color: #a0a0a0;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+/* --- Calendar Styling (React-Calendar Overrides) --- */
+.react-calendar {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 16px;
+  font-family: inherit;
+  color: #EEEEEE;
+}
+
+.react-calendar__navigation button {
+  color: #00ADB5;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+    text-decoration: none;
+    color: #a0a0a0;
+}
+
+.react-calendar__tile {
+  background: #393E46;
+  border-radius: 8px;
+  margin: 2px;
+  height: 60px;
+  padding: 5px;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.react-calendar__tile:hover:not(.react-calendar__tile--active) {
+    background-color: #4c545e;
+}
+
+/* Today's date with a subtle border */
+.react-calendar__tile--now {
+  background: #4c545e !important; 
+  border: 2px solid #00ADB5;
+}
+
+/* Custom Completion Indicator */
+.react-calendar__tile span {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 1.8em;
+  color: #FFD700; /* Gold dot */
+  line-height: 1;
+}
+
+.react-calendar__tile--active {
+    background: #00ADB5 !important;
+    color: white !important;
+}
+
+.react-calendar__tile--active span {
+    color: white; /* Dot is white on active/selected date */
+}
